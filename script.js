@@ -15,7 +15,8 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
     const modal = $("modalBg");
     const menuPanel = $("menuPanel");
     const drawerOverlay = $("drawerOverlay");
-    const DESKTOP = window.matchMedia("(min-width: 1024px)");
+    // Desktop layout hanya untuk mouse/trackpad. Android "Desktop site" (lebar 980+ px, sentuh) memakai layout kompak.
+    const DESKTOP = window.matchMedia("(min-width: 1024px) and (any-pointer: fine)");
     const FALLBACK_COVER = SONGS[0].fallbackCoverUrl;
 
     // ---------- Storage helpers (aman bila diblokir) ----------
