@@ -1,8 +1,8 @@
-const CACHE = 'sig-v3.0.0';
-const CORE = ['/', '/index.html', '/style.css', '/js/main.js', '/data-song.js'];
+const CACHE = 'sig-v2.11.7';
+const CORE = ['/', '/index.html', '/style.css', '/script.js', '/icons.js', '/data-song.js', '/lyrics-data.js', '/lyrics.js', '/utils.js', '/router.js', '/i18n.js'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch((err) => console.warn('[sw] precache failed', err))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
