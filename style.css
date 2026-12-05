@@ -769,7 +769,7 @@ html:not(.dark) .theme-icon--to-light { display: none; }
 @media (min-width: 640px) {
     .song-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (any-pointer: fine) {
     .song-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16) var(--space-8); }
 }
 
@@ -983,7 +983,7 @@ kbd {
     .app { max-width: 760px; width: 100%; margin: 0 auto; }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (any-pointer: coarse) {
     /* Mobile & tablet: satu view tampil; nav pill + miniplayer di bawah */
     .app[data-view="lyrics"] .stage,
     .app[data-view="explore"] .stage { display: none; }
@@ -991,7 +991,7 @@ kbd {
     .notfound { width: calc(100% - 2 * var(--space-16)); }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (any-pointer: fine) {
     html, body { height: 100%; overflow: hidden; }
 
     .app {
@@ -1053,7 +1053,7 @@ kbd {
 }
 
 /* Tablet 640–1023 */
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 640px) and (any-pointer: coarse) {
     .view-lyrics, .view-explore { padding-left: var(--space-24); padding-right: var(--space-24); }
     .cover { width: min(52vw, 32dvh, 340px); }
 }
@@ -1096,7 +1096,7 @@ kbd {
 }
 
 /* Pintasan keyboard hanya relevan di desktop */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (any-pointer: coarse) {
     .group--desktop { display: none !important; }
 }
 
@@ -1144,21 +1144,1213 @@ kbd {
 
 /* Jelajahi (mobile): daftar lagu memanjang sampai bawah layar. Kartu lewat di balik
    miniplayer dan navigasi, dan tepi atas-bawah memudar, jadi tidak ada potongan keras. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (any-pointer: coarse) {
     .view-explore {
         padding-bottom: 0;
     }
     .song-list {
-        padding-bottom: calc(var(--mini-total) + var(--space-16));
+        padding-bottom: calc(var(--mini-total) + var(--space-32));
         margin-bottom: 0;
         -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 180px), transparent 100%);
         mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 180px), transparent 100%);
     }
 }
 
-/* Ruang di sekeliling kartu & chip: ring/border tidak terpotong oleh container scroll */
+/* Ruang di sekeliling kartu & chip: ring/border tidak terpotong oleh container scroll.
+   Hanya sisi atas, kiri, dan kanan; sisi bawah diatur di blok mobile agar tidak tertimpa. */
 .song-list {
+    padding-top: 6px;
+    padding-left: 6px;
+    padding-right: 6px;
+    margin-left: -6px;
+    margin-right: -6px;
+}
+.chips-row {
+    padding: 4px;
+    margin-left: -4px;
+    margin-right: -4px;
+}
+
+/* Topbar: tombol Pengaturan hanya di desktop (di mobile sudah ada di navigasi bawah) */
+.topbar__settings { display: none; }
+.topbar__settings.is-on { color: var(--accent); background: var(--accent-dim); border-color: var(--accent-border); }
+
+/* ===== Desktop dengan mouse/trackpad (>=1024px dan any-pointer: fine) =====
+   Tanpa navigasi bawah. Pengaturan dibuka dari tombol di topbar.
+   Perangkat sentuh (Android, termasuk mode "Desktop site" atau tablet) tetap memakai
+   navigasi bawah, sehingga tombol topbar tidak muncul di sana. */
+@media (min-width: 1024px) and (any-pointer: fine) {
+    .topbar__settings { display: inline-flex; }
+    .navpill { display: none !important; }
+    .stage::after { display: none; }
+    .view-lyrics,
+    .view-explore { margin-bottom: 0; }
+    .toast { bottom: var(--space-24); }
+}
+/* ============================================================
+   SIGNATURE MUSIC · v2.11.7 · style.css
+   Semua warna lewat CSS variable. Tidak ada hex hardcode di komponen.
+   Tema: :root = LIGHT, html.dark = DARK.
+   Spacing: skala 4/8px. Font: Sora (display), Inter (body), JetBrains Mono (mono).
+   ============================================================ */
+
+/* ---------- 1. TOKENS: LIGHT (default) ---------- */
+:root {
+    color-scheme: light;
+
+    --accent: #945268;
+    --accent-ink: #FFFFFF;
+    --ok: #047857;
+    --err: #B91C1C;
+    --text-muted: #5B4A55;
+    --accent-2: #C79A6B;
+    --accent-glow: rgba(180, 120, 140, .22);
+    --accent-dim: rgba(180, 120, 140, .09);
+    --accent-border: rgba(180, 120, 140, .22);
+
+    --ease: cubic-bezier(.25, .46, .45, .94);
+    --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+
+    --radius-card: 1.5rem;
+    --radius-pill: 9999px;
+    --radius-sm: 12px;
+    --radius-md: 16px;
+
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Sora', 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --fs-hero: clamp(2.25rem, 7vw, 4.5rem);
+    --fs-title: clamp(1.75rem, 4vw, 2.25rem);
+    --fs-body: 1rem;
+    --fs-body-sm: .9rem;
+    --fs-small: .85rem;
+    --fs-mini: 11px;
+    --fs-micro: 10.5px;
+
+    --bg-page: #FBE9EF;
+    --bg-page-2: #FCF1F5;
+    --bg-inset: #F6DDE6;
+    --text-main: #3A2430;
+    --text-soft: rgba(58, 36, 48, .7);
+    --glass-bg: rgba(255, 250, 252, .62);
+    --glass-border: rgba(255, 255, 255, .5);
+    --glass-shadow: 0 12px 40px rgba(120, 60, 90, .08);
+    --glass-blur: 20px;
+    --drawer-bg: rgba(255, 250, 252, .92);
+    --drawer-border: rgba(255, 255, 255, .4);
+    --drawer-shadow: 0 24px 80px rgba(120, 60, 90, .14);
+    --mesh-1: rgba(212, 165, 116, .28);
+    --mesh-2: rgba(180, 120, 140, .24);
+    --mesh-3: rgba(190, 170, 220, .22);
+    --surface-solid: #FFFFFF;
+    --border-soft: rgba(180, 120, 140, .22);
+
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+
+    --touch: 44px;
+    --icon-sm: 18px;
+    --icon-md: 22px;
+}
+
+/* ---------- 2. TOKENS: DARK ---------- */
+html.dark {
+    color-scheme: dark;
+
+    --accent: #7FD8CB;
+    --accent-ink: #0A192F;
+    --ok: #34D399;
+    --err: #F87171;
+    --text-muted: #94A3B8;
+    --accent-2: #D4B27A;
+    --accent-glow: rgba(127, 216, 203, .2);
+    --accent-dim: rgba(127, 216, 203, .08);
+    --accent-border: rgba(127, 216, 203, .2);
+
+    --bg-page: #0A192F;
+    --bg-page-2: #0B1E33;
+    --bg-inset: #071424;
+    --text-main: #E7EEF6;
+    --text-soft: rgba(231, 238, 246, .72);
+    --glass-bg: rgba(11, 30, 51, .58);
+    --glass-border: rgba(148, 190, 184, .14);
+    --glass-shadow: 0 16px 45px rgba(0, 0, 0, .32);
+    --drawer-bg: rgba(10, 25, 47, .92);
+    --drawer-border: rgba(255, 255, 255, .06);
+    --drawer-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+    --mesh-1: rgba(127, 216, 203, .14);
+    --mesh-2: rgba(212, 178, 122, .1);
+    --mesh-3: rgba(184, 169, 232, .12);
+    --surface-solid: #0B1E33;
+    --border-soft: #1B3348;
+}
+
+/* ---------- 3. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    color: var(--text-main);
+    background-color: var(--bg-page);
+    background-image:
+        radial-gradient(60% 50% at 10% 0%, var(--mesh-1), transparent 70%),
+        radial-gradient(55% 45% at 100% 10%, var(--mesh-2), transparent 70%),
+        radial-gradient(50% 50% at 50% 100%, var(--mesh-3), transparent 70%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color .4s var(--ease), color .4s var(--ease);
+}
+
+h1, h2, h3, p { margin: 0; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- 4. TYPOGRAPHY ---------- */
+.t-title { font-family: var(--font-display); font-size: var(--fs-title); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.t-sub { font-size: var(--fs-body-sm); color: var(--text-muted); }
+.t-mono { font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: .02em; }
+.t-ellipsis { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 5. ICONS (satu set, stroke seragam) ---------- */
+.icon {
+    display: block; /* svg inline menambah ruang di bawahnya dan membuat ikon naik beberapa piksel */
+    width: var(--icon-md);
+    height: var(--icon-md);
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.icon--fill { fill: currentColor; stroke: none; }
+
+/* ---------- 6. BUTTONS ---------- */
+.btn-round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch);
+    height: var(--touch);
+    min-width: var(--touch);
+    border-radius: var(--radius-pill);
+    color: var(--text-main);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    transition: background-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease-spring);
+}
+.btn-round:hover { color: var(--accent); }
+.btn-round:active { transform: scale(.94); }
+.btn-round[aria-pressed="true"],
+.btn-round.is-on { color: var(--accent); background: var(--accent-dim); border-color: var(--accent-border); }
+
+.btn-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 10px 30px var(--accent-glow);
+    transition: transform .2s var(--ease-spring), box-shadow .2s var(--ease);
+}
+.btn-play:hover { transform: scale(1.04); }
+.btn-play:active { transform: scale(.96); }
+.btn-play .icon { width: 28px; height: 28px; }
+
+.btn-text {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: var(--touch);
+    padding: 0 var(--space-16);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    background: var(--accent-dim);
+    transition: background-color .2s var(--ease);
+}
+.btn-text:hover { background: var(--accent-glow); }
+
+/* ---------- 7. SURFACES, BADGES, CHIPS, TOGGLE ---------- */
+.glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-shadow);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--space-8);
+    border-radius: var(--radius-pill);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 var(--space-16);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-soft);
+    background: var(--glass-bg);
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+}
+
+.switch { position: relative; display: inline-block; width: 48px; height: 28px; flex-shrink: 0; }
+.switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.switch span {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    background: var(--bg-inset);
+    border: 1px solid var(--border-soft);
+    transition: background-color .25s var(--ease);
+    pointer-events: none;
+}
+.switch span::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--text-main);
+    transition: transform .25s var(--ease-spring);
+}
+.switch input:checked + span { background: var(--accent); border-color: var(--accent); }
+.switch input:checked + span::after { transform: translateX(20px); background: var(--accent-ink); }
+.switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 8. REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- 9. LIRIK (sesi 2) ---------- */
+.lyrics-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: 40% var(--space-16);
+    text-align: center;
+}
+
+.ly-line {
+    display: block;
+    width: 100%;
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--text-muted);
+    text-wrap: balance;
+    opacity: .45;
+    transform-origin: center;
+    transition:
+        color .5s var(--ease),
+        opacity .5s var(--ease),
+        text-shadow .6s var(--ease),
+        transform .5s var(--ease-out);
+}
+.ly-line:focus-visible { border-radius: var(--radius-sm); }
+.ly-line.is-next { opacity: .75; }
+.ly-line.is-active {
+    color: var(--accent);
+    opacity: 1;
+    font-weight: 600;
+    transform: scale(1.03);
+    text-shadow: 0 0 18px var(--accent-glow), 0 0 4px var(--accent-glow);
+}
+/* Baris yang sudah lewat: glow hilang (fade), warna jadi muted, tetap terbaca */
+.ly-line.is-done {
+    color: var(--text-muted);
+    opacity: .72;
+    text-shadow: none;
+}
+.ly-line.is-backing { font-style: italic; font-size: .86em; }
+.lyrics-list.no-backing .ly-line.is-backing { display: none; }
+.ly-line.is-backing:not(.is-active):not(.is-done) { opacity: .3; }
+
+/* Lirik kosong: art blur + waveform halus */
+.lyrics-empty {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: var(--space-16);
+    min-height: 100%;
+    padding: var(--space-32) var(--space-16);
+    overflow: hidden;
+    text-align: center;
+    isolation: isolate;
+}
+.lyrics-empty__art {
+    position: absolute;
+    inset: -20%;
+    width: 140%;
+    height: 140%;
+    max-width: none;
+    object-fit: cover;
+    filter: blur(40px) saturate(1.2);
+    opacity: .35;
+    z-index: -1;
+}
+.lyrics-empty__title { font-family: var(--font-display); font-size: var(--fs-body); font-weight: 600; color: var(--text-main); }
+.lyrics-empty__sub { font-size: var(--fs-small); color: var(--text-muted); max-width: 28ch; }
+
+.waveform {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 48px;
+}
+.waveform span {
+    width: 6px;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent);
+    transform-origin: bottom center;
+    animation: wave 1.3s var(--ease) infinite;
+}
+.waveform span:nth-child(2) { animation-delay: .15s; }
+.waveform span:nth-child(3) { animation-delay: .3s; }
+.waveform span:nth-child(4) { animation-delay: .45s; }
+.waveform span:nth-child(5) { animation-delay: .6s; }
+@keyframes wave {
+    0%, 100% { transform: scaleY(.3); }
+    50% { transform: scaleY(1); }
+}
+
+/* Baris lirik di home: crossfade saat berganti */
+.now-lyric__text {
+    display: inline-block;
+    transition: opacity .35s var(--ease), transform .35s var(--ease-out);
+}
+.now-lyric__text.is-swap { opacity: 0; transform: translateY(4px); }
+.now-lyric__ts { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--text-muted); margin-right: var(--space-8); }
+
+/* ============================================================
+   10. LAYOUT · NAVIGASI · MINIPLAYER (sesi 3)
+   Nav pill dan miniplayer memakai lebar, radius, dan jarak yang sama.
+   ============================================================ */
+:root {
+    --navpill-h: 64px;
+    --navpill-w: min(92vw, 420px);
+    --navpill-gap: var(--space-16);
+    --mini-h: 64px;
+    --mini-gap: var(--space-12);
+    --navpill-total: calc(var(--navpill-h) + var(--navpill-gap) + env(safe-area-inset-bottom, 0px));
+    --mini-total: calc(var(--navpill-total) + var(--mini-h) + var(--mini-gap));
+}
+
+.skip-link {
+    position: absolute;
+    left: var(--space-16);
+    top: -100px;
+    z-index: 100;
+    padding: var(--space-8) var(--space-16);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+.skip-link:focus { top: var(--space-12); }
+
+.app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding: var(--space-12) var(--space-16);
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-width: 0;
+    text-decoration: none;
+}
+.brand__logo { width: 32px; height: 32px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 38vw;
+}
+.topbar__actions { display: flex; align-items: center; gap: var(--space-8); }
+.theme-icon { display: inline-flex; }
+html.dark .theme-icon--to-dark { display: none; }
+html:not(.dark) .theme-icon--to-light { display: none; }
+
+.notfound {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-12);
+    margin: var(--space-24) var(--space-16);
+    padding: var(--space-32) var(--space-24);
+    border-radius: var(--radius-card);
+    text-align: center;
+}
+
+/* Stage: pemutar dan pengaturan */
+.stage {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: var(--space-16) var(--space-16) 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+/* Spacer di bawah: area aman di atas nav pill ikut terhitung sebagai area scroll */
+.stage::after { content: ""; flex: 0 0 var(--navpill-total); }
+.view { display: none; }
+.app:not([data-view="settings"]) #view-settings { display: none; }
+.app[data-view="settings"] #view-home { display: none; }
+.app[data-view="home"] #view-home,
+.app[data-view="settings"] #view-settings { display: flex; }
+.view-home { flex-direction: column; flex: 1; align-items: center; justify-content: center; margin: auto 0; }
+.view-settings { flex-direction: column; width: 100%; max-width: 560px; margin: 0 auto; gap: var(--space-16); }
+
+.view__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding-bottom: var(--space-12);
+    min-width: 0;
+}
+.view__headtext { display: flex; flex-direction: column; min-width: 0; }
+.view__title { font-size: clamp(1.25rem, 3vw, 1.6rem); }
+
+/* Navigasi pill: fixed di bawah, glass, bentuk pill memanjang */
+.navpill {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--navpill-gap));
+    transform: translateX(-50%);
+    z-index: 30;
+    width: var(--navpill-w);
+    height: var(--navpill-h);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
     padding: 6px;
+    border-radius: var(--radius-pill);
+}
+.navpill__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 100%;
+    min-height: var(--touch);
+    border-radius: var(--radius-pill);
+    color: var(--text-muted);
+    transition: color .25s var(--ease);
+}
+.navpill__item:hover { color: var(--accent); }
+.navpill__icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    min-width: 56px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    transition: transform .3s var(--ease-spring);
+}
+/* Pill kecil yang mengikuti bentuk ikon: muncul saat aktif, membesar sedikit saat ditekan */
+.navpill__pill {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    opacity: 0;
+    transform: scale(.6);
+    transition: transform .4s var(--ease-spring), opacity .25s var(--ease);
+}
+.navpill__glyph {
+    position: relative;
+    display: inline-flex;
+    color: currentColor;
+    transition: color .25s var(--ease);
+}
+.navpill__glyph .icon { width: 20px; height: 20px; }
+.navpill__item:active .navpill__icon { transform: scale(.92); }
+.navpill__item:active .navpill__pill { transform: scale(1.06); }
+.navpill__label { font-size: var(--fs-mini); font-weight: 500; line-height: 1; }
+.navpill__item.is-on { color: var(--text-main); }
+.navpill__item.is-on .navpill__pill { opacity: 1; transform: scale(1); }
+.navpill__item.is-on .navpill__glyph { color: var(--accent-ink); }
+.navpill__item.is-on .navpill__label { font-weight: 600; color: var(--accent); }
+
+/* Miniplayer: pill glass, sama seperti nav, hanya di Lirik dan Jelajahi (mobile) */
+.miniplayer {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--navpill-total) + var(--mini-gap));
+    transform: translateX(-50%);
+    z-index: 30;
+    display: none;
+    align-items: center;
+    gap: var(--space-12);
+    width: var(--navpill-w);
+    height: var(--mini-h);
+    padding: var(--space-8) var(--space-12) var(--space-8) var(--space-8);
+    border-radius: var(--radius-pill);
+}
+.app[data-view="lyrics"] .miniplayer,
+.app[data-view="explore"] .miniplayer { display: flex; }
+.mini__cover { width: 44px; height: 44px; border-radius: var(--radius-pill); object-fit: cover; flex-shrink: 0; }
+.mini__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mini__title { font-weight: 600; font-size: var(--fs-body-sm); }
+.mini__sub { font-size: var(--fs-micro); color: var(--text-muted); }
+
+/* Pemutar (home) */
+.player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(var(--space-8), 1.6dvh, var(--space-16));
+    width: 100%;
+    max-width: 480px;
+}
+.cover {
+    width: min(64vw, 28dvh, 300px);
+    aspect-ratio: 1;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    background: var(--bg-inset);
+}
+.cover__img { width: 100%; height: 100%; object-fit: cover; }
+.track { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); width: 100%; min-width: 0; text-align: center; }
+.track__title { max-width: 100%; }
+.track__artist { max-width: 100%; }
+.track__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin-top: var(--space-4); }
+
+.now-lyric { min-height: 2.8em; width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; }
+.now-lyric__line { max-width: 100%; font-size: var(--fs-body-sm); color: var(--text-soft); }
+
+.seek {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-12);
+    width: 100%;
+}
+.seek__time { color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 3.2em; }
+.seek__time:last-child { text-align: right; }
+
+.range { width: 100%; height: 28px; accent-color: var(--accent); margin: 0; cursor: pointer; }
+
+.controls { display: flex; align-items: center; justify-content: center; gap: var(--space-16); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-12); width: 100%; }
+.volume { display: flex; align-items: center; gap: var(--space-8); width: min(180px, 100%); color: var(--text-muted); }
+.volume__icon { display: inline-flex; flex-shrink: 0; }
+
+/* Lirik (kolom kiri desktop / halaman penuh mobile) */
+.view-lyrics,
+.view-explore {
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    padding: 0 var(--space-16) calc(var(--mini-total) + var(--space-16));
+}
+.app[data-view="lyrics"] .view-lyrics,
+.app[data-view="explore"] .view-explore { display: flex; }
+.lyrics-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-soft) transparent;
+}
+.lyrics-body .lyrics-empty { flex: 1; }
+
+/* Explore */
+.search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    height: 48px;
+    padding: 0 var(--space-16);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    color: var(--text-muted);
+}
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--text-main);
+    font-size: var(--fs-body-sm);
+}
+.search input::placeholder { color: var(--text-muted); opacity: .8; }
+.search input::-webkit-search-cancel-button { filter: var(--search-cancel, none); }
+
+.filters,
+.genres {
+    display: flex;
+    gap: var(--space-8);
+    overflow-x: auto;
+    padding: var(--space-4) 0;
+    scrollbar-width: none;
+}
+.filters::-webkit-scrollbar,
+.genres::-webkit-scrollbar { display: none; }
+.filters { margin-top: var(--space-12); }
+
+.song-list {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    align-items: start;
+    grid-auto-rows: max-content;
+    gap: var(--space-16) var(--space-8);
+    margin-top: var(--space-12);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-soft) transparent;
+}
+.song-card {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    gap: var(--space-4);
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    text-align: left;
+}
+.song-card__art {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-inset);
+    box-shadow: var(--glass-shadow);
+    transition: box-shadow .25s var(--ease), transform .25s var(--ease-spring);
+}
+.song-card:active .song-card__art { transform: scale(.97); }
+.song-card__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.song-card__fav {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--bg-page) 55%, transparent);
+    color: var(--text-main);
+}
+.song-card__fav .icon { width: 14px; height: 14px; }
+.song-card__fav.is-on { color: var(--accent); }
+.song-card__fav.is-on .icon { fill: currentColor; }
+.song-card__title { font-weight: 600; font-size: 13px; line-height: 1.3; padding: 0 2px; margin-top: 2px; }
+.song-card__meta { font-size: 11px; color: var(--text-muted); padding: 0 2px; }
+.song-card[aria-current="true"] .song-card__art { box-shadow: 0 0 0 2px var(--accent), var(--glass-shadow); }
+.song-card[aria-current="true"] .song-card__title { color: var(--accent); }
+@media (min-width: 640px) {
+    .song-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) and (any-pointer: fine) {
+    .song-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16) var(--space-8); }
+}
+
+/* Pengaturan */
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-16);
+    border-radius: var(--radius-card);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-shadow);
+}
+.group__label { color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-micro); padding: 0 var(--space-4) var(--space-8); }
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    min-height: 56px;
+    padding: var(--space-8) var(--space-4);
+}
+.row__text { display: flex; flex-direction: column; min-width: 0; }
+.row__title { font-weight: 600; font-size: var(--fs-body-sm); }
+.row__sub { font-size: var(--fs-small); color: var(--text-muted); }
+.row__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-8); }
+.select {
+    min-height: var(--touch);
+    padding: 0 var(--space-12);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+    background: var(--surface-solid);
+    color: var(--text-main);
+    font-size: var(--fs-small);
+}
+.btn-text--danger { color: var(--err); border-color: var(--err); background: transparent; }
+.shortcuts { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; }
+.shortcuts > div { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: 36px; }
+.shortcuts dt { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.shortcuts dd { margin: 0; color: var(--text-muted); font-size: var(--fs-small); text-align: right; }
+kbd {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-inset);
+    color: var(--text-main);
+}
+.support-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    min-height: 56px;
+    padding: var(--space-12);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-soft);
+    background: var(--glass-bg);
+    text-decoration: none;
+    transition: border-color .2s var(--ease);
+}
+.support-card:hover { border-color: var(--accent-border); }
+.support-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-dim);
+    color: var(--accent);
+    flex-shrink: 0;
+}
+.support-card__text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.support-card__ext { color: var(--text-muted); }
+.about { color: var(--text-muted); }
+.about .row__title { color: var(--text-main); padding: 0 var(--space-4); }
+.about .t-sub { padding: 0 var(--space-4); }
+.about__copy { margin-top: var(--space-4); }
+.about__links { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); margin-top: var(--space-8); padding: 0 var(--space-4); }
+.about__links a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--accent); font-size: var(--fs-small); text-underline-offset: 3px; }
+
+/* Desktop only: tombol menu dan drawer disembunyikan di layout 3 kolom */
+.topbar__menu { display: none; }
+
+/* Toast */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--mini-total) + var(--space-8));
+    z-index: 50;
+    max-width: min(90vw, 420px);
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius-pill);
+    background: var(--surface-solid);
+    color: var(--text-main);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--glass-shadow);
+    font-size: var(--fs-small);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity .3s var(--ease), transform .3s var(--ease-spring);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* Drawer (mobile) */
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg-inset) 60%, transparent);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: min(86vw, 320px);
+    padding: calc(env(safe-area-inset-top, 0px) + var(--space-16)) var(--space-16) calc(env(safe-area-inset-bottom, 0px) + var(--space-16));
+    background: var(--drawer-bg);
+    border-left: 1px solid var(--drawer-border);
+    box-shadow: var(--drawer-shadow);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    transform: translateX(100%);
+    transition: transform .35s var(--ease-out);
+}
+.drawer.is-on { transform: none; }
+.drawer__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--space-12); }
+.drawer__title { font-size: var(--fs-body); }
+.drawer__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    min-height: 52px;
+    padding: 0 var(--space-12);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    width: 100%;
+}
+.drawer__item:hover { background: var(--accent-dim); color: var(--accent); }
+
+/* Dialog unduh (native) */
+.modal {
+    width: min(92vw, 360px);
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-main);
+}
+.modal::backdrop {
+    background: color-mix(in srgb, var(--bg-inset) 60%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.modal[open] .modal__box { animation: modal-in .25s var(--ease) both; }
+.modal__box {
+    padding: var(--space-24);
+    border-radius: var(--radius-card);
+    background: var(--surface-solid);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--glass-shadow);
+}
+.modal__title { font-size: var(--fs-body); }
+.modal__sub { margin-top: var(--space-4); }
+.modal__opt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    width: 100%;
+    min-height: 64px;
+    margin-top: var(--space-16);
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-page-2);
+    color: var(--text-main);
+    text-align: left;
+}
+.modal__opt:hover { border-color: var(--accent-border); }
+.modal__opt-icon { color: var(--accent); display: inline-flex; }
+.modal__opt-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.modal__opt-ext { color: var(--text-muted); display: inline-flex; }
+
+@keyframes modal-in {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ============================================================
+   11. RESPONSIF & LAYOUT DESKTOP (sesi 4–5)
+   320 · 360 · 390 (mobile) · 640–1023 (tablet) · ≥1024 (desktop)
+   ============================================================ */
+@media (min-width: 640px) {
+    .app { max-width: 760px; width: 100%; margin: 0 auto; }
+}
+
+@media (max-width: 1023px), (any-pointer: coarse) {
+    /* Mobile & tablet: satu view tampil; nav pill + miniplayer di bawah */
+    .app[data-view="lyrics"] .stage,
+    .app[data-view="explore"] .stage { display: none; }
+    .topbar__menu { display: inline-flex; }
+    .notfound { width: calc(100% - 2 * var(--space-16)); }
+}
+
+@media (min-width: 1024px) and (any-pointer: fine) {
+    html, body { height: 100%; overflow: hidden; }
+
+    .app {
+        display: grid;
+        grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.2fr) minmax(300px, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas:
+            "top    top   top"
+            "lyrics stage explore";
+        gap: 0 var(--space-24);
+        height: 100dvh;
+        min-height: 0;
+        max-width: none;
+        padding: 0 var(--space-24) var(--space-24);
+        overflow: hidden;
+    }
+    .topbar { grid-area: top; padding: var(--space-12) 0; position: static; }
+    .stage {
+        grid-area: stage;
+        min-height: 0;
+        padding: var(--space-16) var(--space-8) 0;
+        overflow-y: auto;
+        justify-content: flex-start;
+    }
+    .view-lyrics {
+        grid-area: lyrics;
+        display: flex;
+        min-height: 0;
+        padding: var(--space-16);
+        border-radius: var(--radius-card);
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(var(--glass-blur));
+        -webkit-backdrop-filter: blur(var(--glass-blur));
+        box-shadow: var(--glass-shadow);
+        margin-bottom: calc(var(--navpill-total) + var(--space-8));
+    }
+    .view-explore {
+        grid-area: explore;
+        display: flex;
+        min-height: 0;
+        padding: 0 var(--space-8);
+        margin-bottom: calc(var(--navpill-total) + var(--space-8));
+    }
+    .app[data-view="lyrics"] .view-lyrics,
+    .app[data-view="explore"] .view-explore { display: flex; }
+    /* Desktop: pemutar selalu tampil di kolom tengah, kecuali saat Pengaturan dipilih */
+    .app .view-home { display: flex; }
+    .app[data-view="settings"] .view-home { display: none; }
+    .notfound { grid-area: stage; align-self: center; }
+    .view-settings { overflow: visible; }
+    .view-home { min-height: 0; margin: auto 0; }
+    .player { gap: clamp(var(--space-8), 1.6dvh, var(--space-16)); }
+    .cover { width: min(100%, 34dvh, 380px); }
+    .track__title { font-size: clamp(1.4rem, 2.6dvh, 2rem); }
+    .miniplayer { display: none !important; }
+    .drawer, .drawer-overlay { display: none !important; }
+    .toast { bottom: calc(var(--navpill-total) + var(--space-16)); }
+}
+
+/* Tablet 640–1023 */
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 640px) and (any-pointer: coarse) {
+    .view-lyrics, .view-explore { padding-left: var(--space-24); padding-right: var(--space-24); }
+    .cover { width: min(52vw, 32dvh, 340px); }
+}
+
+/* Lebar sangat kecil (320px): kurangi jarak agar tidak ada elemen terpotong */
+@media (max-width: 359px) {
+    .stage { padding-left: var(--space-12); padding-right: var(--space-12); }
+    .controls { gap: var(--space-8); }
+    .brand__name { max-width: 30vw; }
+}
+
+
+/* Target sentuh minimum 44px di semua tombol kontrol */
+.btn-round, .btn-text, .chip, .navpill__item, .song-card, .drawer__item, .modal__opt { min-height: var(--touch); }
+.btn-round { min-width: var(--touch); }
+
+@media (prefers-contrast: more) {
+    html { --border-soft: var(--text-muted); }
+    .btn-round, .group, .navpill, .miniplayer { border-color: var(--text-muted); }
+}
+
+/* Layar pendek (ponsel kecil, landscape): kompakkan pemutar agar tombol aksi tidak tertutup nav pill */
+@media (max-height: 800px) {
+    .topbar { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+    .track__tags { display: none; }
+    .btn-play { width: 60px; height: 60px; }
+    .btn-play .icon { width: 24px; height: 24px; }
+    .now-lyric { min-height: 2.2em; }
+    .cover { width: min(44vw, 24dvh, 240px); }
+}
+@media (max-height: 520px) {
+    .cover { display: none; }
+    .track__artist { display: none; }
+}
+@media (max-height: 680px) {
+    .player { gap: var(--space-4); }
+    .btn-text { min-height: 40px; }
+    .seek { gap: var(--space-8); }
+    .navpill { height: 60px; }
+}
+
+/* Pintasan keyboard hanya relevan di desktop */
+@media (max-width: 1023px), (any-pointer: coarse) {
+    .group--desktop { display: none !important; }
+}
+
+
+/* ===== Jelajahi: bar pencarian & chip kompak, satu baris ===== */
+.view-explore .search { height: 40px; padding: 0 var(--space-12); }
+.view-explore .search .icon { width: 18px; height: 18px; }
+.view-explore .search input { font-size: 13px; }
+
+.chips-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.chips-row::-webkit-scrollbar { display: none; }
+.chips-row .filters,
+.chips-row .genres {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    flex: none;
+}
+.chips-row__sep {
+    flex: none;
+    width: 1px;
+    height: 18px;
+    background: var(--border-soft);
+}
+.view-explore .chip {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.view-explore .chip[aria-pressed="true"] { font-weight: 600; }
+
+/* ===== Jelajahi: dua pill bertumpuk (miniplayer di atas, navigasi di bawah) =====
+   Keduanya memakai gaya glass yang sama dengan navigasi di Pengaturan. */
+.app[data-view="explore"] .miniplayer { box-shadow: var(--glass-shadow); }
+
+/* Jelajahi (mobile): daftar lagu memanjang sampai bawah layar. Kartu lewat di balik
+   miniplayer dan navigasi, dan tepi atas-bawah memudar, jadi tidak ada potongan keras. */
+@media (max-width: 1023px), (any-pointer: coarse) {
+    .view-explore {
+        padding-bottom: 0;
+    }
+    .song-list {
+        padding-bottom: calc(var(--mini-total) + var(--space-32));
+        margin-bottom: 0;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 180px), transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 180px), transparent 100%);
+    }
+}
+
+/* Ruang di sekeliling kartu & chip: ring/border tidak terpotong oleh container scroll.
+   Hanya sisi atas, kiri, dan kanan; sisi bawah diatur di blok mobile agar tidak tertimpa. */
+.song-list {
+    padding-top: 6px;
+    padding-left: 6px;
+    padding-right: 6px;
     margin-left: -6px;
     margin-right: -6px;
 }
