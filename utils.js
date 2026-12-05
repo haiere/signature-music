@@ -24,6 +24,10 @@ export function findSongBySlug(songs, titleSlug, artistSlug) {
     ) || null;
 }
 
+export function findSongByCode(songs, code) {
+    return songs.find(s => s.shareCode === code) || null;
+}
+
 export function findSongById(songs, id) {
     return songs.find(s => s.id === id) || null;
 }
@@ -32,9 +36,9 @@ export function getSongSlug(song) {
     return { title: slugify(song.title), artist: slugify(song.artist) };
 }
 
+// Canonical share path: /play/<12-digit shareCode>
 export function buildSongPath(song) {
-    const { title, artist } = getSongSlug(song);
-    return `/playing/${title}/${artist}`;
+    return `/play/${song.shareCode}`;
 }
 
 export function buildSearchPath(song) {
