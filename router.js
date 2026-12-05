@@ -1,7 +1,8 @@
-import { findSongBySlug, buildSongPath, buildSearchPath } from "./utils.js";
+import { findSongBySlug, findSongByCode, buildSongPath, buildSearchPath } from "./utils.js";
 import { SONGS } from "./data-song.js";
 
-const ROUTE_PLAYING = /^\/playing\/([^/]+)\/([^/]+)\/?$/;
+const ROUTE_PLAY = /^\/play\/(\d{12})\/?$/;
+const ROUTE_PLAYING = /^\/playing\/([^/]+)\/([^/]+)\/?$/; // legacy links
 const ROUTE_SEARCH = /^\/search\/([^/]+)\/([^/]+)\/?$/;
 
 let onChange = null;
@@ -26,10 +27,14 @@ function handleRoute() {
     let song = null;
     let type = "home";
 
+    const playMatch = path.match(ROUTE_PLAY);
     const playingMatch = path.match(ROUTE_PLAYING);
     const searchMatch = path.match(ROUTE_SEARCH);
 
-    if (playingMatch) {
+    if (playMatch) {
+        song = findSongByCode(SONGS, playMatch[1]);
+        type = "playing";
+    } else if (playingMatch) {
         song = findSongBySlug(SONGS, playingMatch[1], playingMatch[2]);
         type = "playing";
     } else if (searchMatch) {
@@ -37,7 +42,7 @@ function handleRoute() {
         type = "search";
     }
 
-    if ((playingMatch || searchMatch) && !song) {
+    if ((playMatch || playingMatch || searchMatch) && !song) {
         if (onChange) onChange({ type: "not-found", song: null });
         return;
     }
