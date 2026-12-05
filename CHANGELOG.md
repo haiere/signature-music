@@ -73,3 +73,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Touch devices always use the compact layout, even at 980 px and wider. Android's Desktop site mode no longer cuts off the right side of the player or the volume controls.
 - The three-column layout, the top-bar Settings button, and the removed bottom navigation apply only to mouse or trackpad users (`any-pointer: fine`).
 
+### Fixed (progress bar)
+- The progress bar and seeking work for streams that do not report a duration at first. The app reads the real duration once per track, then restores the playback position. A timeout keeps playback from getting stuck if the browser never reports a duration. The end time shows `--:--` only when the duration is still unknown.
+
