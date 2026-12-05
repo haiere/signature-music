@@ -243,6 +243,8 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
         updateSeo(song);
 
         if (aud.src !== song.audioUrl) {
+            durationProbe = null;
+            $("seek").disabled = false;
             aud.src = song.audioUrl;
             aud.load();
         }
@@ -349,12 +351,51 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
     function playNext() { isInteracted = true; loadSong(nextIndex(1), true); }
     function playPrev() { isInteracted = true; loadSong(nextIndex(-1), true); }
 
+    // ==================== DURATION ====================
+    // Stream opus sering tidak memberi durasi di awal (aud.duration = Infinity). Browser baru
+    // menghitungnya setelah posisi dilompat ke akhir. Probe ini dilakukan sekali per lagu,
+    // lalu posisi dikembalikan. Selama probe, event "ended" diabaikan.
+    let durationProbe = null;
+
+    function knownDuration() {
+        return Number.isFinite(aud.duration) && aud.duration > 0 ? aud.duration : null;
+    }
+
+    function probeDuration() {
+        if (knownDuration() || durationProbe) return;
+        const saved = aud.currentTime || 0;
+        const wasPlaying = !aud.paused;
+        durationProbe = { active: true };
+        const finish = () => {
+            clearTimeout(durationProbe && durationProbe.guard);
+            aud.removeEventListener("durationchange", onChange);
+            durationProbe = null;
+            aud.currentTime = saved;
+            if (wasPlaying) aud.play().catch(() => {});
+            if (!knownDuration()) $("seek").disabled = true;
+        };
+        const onChange = () => {
+            if (knownDuration()) finish();
+        };
+        aud.addEventListener("durationchange", onChange);
+        // Batas waktu: jika browser tidak pernah melaporkan durasi, probe tetap ditutup
+        // agar "ended" tidak terkunci dan posisi kembali ke semula.
+        const guard = setTimeout(() => { if (durationProbe) finish(); }, 4000);
+        const finishAndClear = finish;
+        durationProbe.guard = guard;
+        try {
+            aud.currentTime = 1e101;
+        } catch (_) {
+            finishAndClear();
+        }
+    }
+
     function updateTime() {
-        const known = Number.isFinite(aud.duration) && aud.duration > 0;
-        if (known && !seeking) $("seek").value = String(Math.round((aud.currentTime / aud.duration) * 1000));
+        const dur = knownDuration();
+        if (dur && !seeking) $("seek").value = String(Math.round((aud.currentTime / dur) * 1000));
         $("seek").setAttribute("aria-valuetext", formatTime(aud.currentTime));
         $("tNow").textContent = formatTime(aud.currentTime);
-        $("tEnd").textContent = known ? formatTime(aud.duration) : "--:--";
+        $("tEnd").textContent = dur ? formatTime(dur) : "--:--";
         updateLyrics(aud.currentTime);
     }
 
@@ -731,10 +772,14 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
 
         // Audio
         aud.addEventListener("timeupdate", updateTime);
-        aud.addEventListener("loadedmetadata", cacheDuration);
+        aud.addEventListener("loadedmetadata", () => {
+            cacheDuration();
+            probeDuration();
+        });
         aud.addEventListener("play", updatePlayUI);
         aud.addEventListener("pause", updatePlayUI);
         aud.addEventListener("ended", () => {
+            if (durationProbe) return;
             if (repeatMode) { aud.currentTime = 0; aud.play(); }
             else playNext();
         });
@@ -753,11 +798,13 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
 
         $("seek").addEventListener("pointerdown", () => { seeking = true; });
         $("seek").addEventListener("input", (e) => {
-            if (Number.isFinite(aud.duration) && aud.duration > 0) $("tNow").textContent = formatTime((e.target.value / 1000) * aud.duration);
+            const dur = knownDuration();
+            if (dur) $("tNow").textContent = formatTime((e.target.value / 1000) * dur);
         });
         $("seek").addEventListener("change", (e) => {
             seeking = false;
-            if (Number.isFinite(aud.duration) && aud.duration > 0) aud.currentTime = (e.target.value / 1000) * aud.duration;
+            const dur = knownDuration();
+            if (dur) aud.currentTime = (e.target.value / 1000) * dur;
         });
         $("seek").addEventListener("pointerup", () => { seeking = false; });
 
