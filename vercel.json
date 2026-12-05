@@ -1,6 +1,8 @@
 {
   "rewrites": [
-    { "source": "/playing/(.*)", "destination": "/index.html" }
+    { "source": "/play/(.*)", "destination": "/index.html" },
+    { "source": "/playing/(.*)", "destination": "/index.html" },
+    { "source": "/search/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {
