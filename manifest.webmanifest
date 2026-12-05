@@ -1,15 +1,15 @@
 {
   "name": "Signature Music",
   "short_name": "Signature",
-  "description": "Listen, discover, and enjoy your music.",
+  "description": "Listen to Muhaajir's work with synchronized lyrics.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0b0b12",
-  "theme_color": "#0b0b12",
+  "background_color": "#FBE9EF",
+  "theme_color": "#945268",
   "icons": [
     {
-      "src": "https://i.postimg.cc/W3pHjGCQ/fragmen.webp",
+      "src": "https://https://i.postimg.cc/GmWt2wch/H-blue.webp",
       "sizes": "512x512",
       "type": "image/webp",
       "purpose": "any maskable"
