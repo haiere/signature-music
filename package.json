@@ -2,10 +2,10 @@
   "name": "signature-music",
   "private": true,
   "type": "module",
-  "version": "3.0.0",
+  "version": "2.11.7",
   "scripts": {
-    "lint": "node --check js/main.js && node --check data-song.js && node --check js/core/player.js && node --check js/core/metadata.js",
+    "lint": "node --check script.js && node --check icons.js && node --check lyrics.js && node --check i18n.js && node --check utils.js && node --check router.js && node --check data-song.js && node --check lyrics-data.js && node --check sw.js",
     "test": "node --test tests/*.test.mjs",
     "serve": "npx --yes serve . -l 5173"
   }
-} 
+}
