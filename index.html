@@ -1,569 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Tema diterapkan sebelum CSS dimuat agar tidak ada flash. -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("haiere_theme");
+                var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.classList.toggle("dark", dark);
+            } catch (e) {}
+        })();
+    </script>
 
-    <title>Haiere Signature Music — Muhaajir</title>
-    <meta name="description" content="Stream Muhaajir's original albums Fragmen Suara and Resonansi Dalam Diam in a premium web player." />
-    <meta name="keywords" content="Haiere, Signature Music, Muhaajir, music player, indie music, Fragmen Suara, Resonansi Dalam Diam, Saya Akan Lawan" />
+    <title>Signature Music · Muhaajir</title>
+    <meta name="description" content="Dengarkan karya Muhaajir: Fragmen Suara dan Resonansi Dalam Diam. Lirik sinkron, pemutar ringan." />
     <meta name="author" content="HajirStudio · Resonance Studio" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
-    <meta name="rating" content="general" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#945268" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://signature-music.vercel.app/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="https://i.postimg.cc/GmWt2wch/H-blue.webp" />
 
-    <meta name="theme-color" content="#0a0a1a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#0a0a1a" media="(prefers-color-scheme: light)" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Haiere Music" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="application-name" content="Haiere Signature Music" />
-    <meta name="format-detection" content="telephone=no" />
-
-    <meta property="og:type" content="music.playlist" />
-    <meta property="og:url" content="https://signature-music.vercel.app/" />
-    <meta property="og:title" content="Haiere Signature Music — Muhaajir" />
-    <meta property="og:description" content="Stream Fragmen Suara and Resonansi Dalam Diam in a premium web player. Original works by Muhaajir." />
+    <meta property="og:type" content="music.song" />
+    <meta property="og:title" content="Signature Music · Muhaajir" />
+    <meta property="og:description" content="Dengarkan karya Muhaajir dengan lirik sinkron." />
     <meta property="og:image" content="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp" />
-    <meta property="og:image:secure_url" content="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Haiere Signature Music — Muhaajir Album Artwork" />
-    <meta property="og:site_name" content="Haiere Signature Music" />
-    <meta property="og:locale" content="en_US" />
-
+    <meta property="og:url" content="https://signature-music.vercel.app/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@hajirstudio" />
-    <meta name="twitter:creator" content="@hajirstudio" />
-    <meta name="twitter:title" content="Haiere Signature Music — Muhaajir" />
-    <meta name="twitter:description" content="Listen to Fragmen Suara and Resonansi Dalam Diam by Muhaajir in a premium web player." />
+    <meta name="twitter:title" content="Signature Music · Muhaajir" />
     <meta name="twitter:image" content="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp" />
-    <meta name="twitter:image:alt" content="Haiere Signature Music" />
-
-    <link rel="icon" type="image/webp" href="https://i.postimg.cc/VLrVFjF1/haieresignaturebiru.webp" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp" />
-    <link rel="mask-icon" href="https://i.postimg.cc/VLrVFjF1/haieresignaturebiru.webp" color="#a78bfa" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
-    <link rel="preconnect" href="https://files.catbox.moe" crossorigin />
-    <link rel="dns-prefetch" href="https://i.postimg.cc" />
-    <link rel="dns-prefetch" href="https://files.catbox.moe" />
-    <link rel="preload" as="image" href="https://i.postimg.cc/8PJ0bhb1/h-haiere.webp" fetchpriority="high" />
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebSite",
-                "@id": "https://signature-music.vercel.app/#website",
-                "url": "https://signature-music.vercel.app/",
-                "name": "Haiere Signature Music",
-                "description": "Premium web music player featuring original works by Muhaajir.",
-                "inLanguage": "en"
-            },
-            {
-                "@type": "MusicGroup",
-                "@id": "https://signature-music.vercel.app/#artist",
-                "name": "Muhaajir",
-                "genre": ["Indie", "Alternative"],
-                "image": "https://i.postimg.cc/8PJ0bhb1/H-Muhaajir.webp"
-            }
-        ]
-    }
-    </script>
-
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
     <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
+    <a class="skip-link" href="#main" data-i18n="aria.skip">Lewati ke konten</a>
 
-    <!-- ===== SKELETON ===== -->
-    <div id="skeleton" role="status" aria-label="Loading application">
-        <div class="sk-header">
-            <div class="sk-logo shimmer"></div>
-            <div class="sk-brand">
-                <div class="sk-line w60 shimmer"></div>
-                <div class="sk-line w40 shimmer"></div>
-            </div>
-        </div>
-        <div class="sk-layout">
-            <div class="sk-sidebar">
-                <div class="sk-line w80 shimmer"></div>
-                <div class="sk-line w60 shimmer"></div>
-                <div class="sk-card shimmer"></div>
-                <div class="sk-card shimmer"></div>
-                <div class="sk-card shimmer"></div>
-            </div>
-            <div class="sk-player">
-                <div class="sk-cover shimmer"></div>
-                <div class="sk-line w50 shimmer"></div>
-                <div class="sk-line w30 shimmer"></div>
-                <div class="sk-progress shimmer"></div>
-                <div class="sk-controls">
-                    <div class="sk-circle shimmer"></div>
-                    <div class="sk-circle big shimmer"></div>
-                    <div class="sk-circle shimmer"></div>
-                </div>
-            </div>
-            <div class="sk-right">
-                <div class="sk-line w60 shimmer"></div>
-                <div class="sk-card shimmer"></div>
-                <div class="sk-card shimmer"></div>
-                <div class="sk-card shimmer"></div>
-            </div>
-        </div>
-        <div class="sk-dock">
-            <div class="sk-line w40 shimmer"></div>
-            <div class="sk-nav shimmer"></div>
-        </div>
-    </div>
+    <div class="app" id="app" data-view="home">
 
-    <!-- ===== TOAST ===== -->
-    <div id="toast" role="alert" aria-live="polite"></div>
-
-    <!-- ===== AMBIENT BACKGROUND ===== -->
-    <div class="ambient" aria-hidden="true">
-        <span class="orb orb-1"></span>
-        <span class="orb orb-2"></span>
-        <span class="orb orb-3"></span>
-    </div>
-
-    <!-- ===== MOBILE HEADER ===== -->
-    <header id="header">
-        <a href="/" class="logo" id="headerLogo" aria-label="Haiere Signature Music — Home">
-            <img src="https://i.postimg.cc/8PJ0bhb1/H-Muhaajir.webp" alt="Haiere" width="34" height="34" loading="eager" />
-            <span class="logo-text">
-                <span class="main">Haiere</span>
-                <span class="sub">Signature Music</span>
-            </span>
-        </a>
-        <div class="header-actions">
-            <a class="hdr-donate" href="https://buymeacoffee.com/hajirstudio" target="_blank" rel="noopener noreferrer" aria-label="Support Haiere on Buy Me a Coffee">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        <!-- ===== TOPBAR ===== -->
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Signature Music">
+                <img class="brand__logo" src="https://i.postimg.cc/GmWt2wch/H-blue.webp" alt="" width="32" height="32" decoding="async" />
+                <span class="brand__name">Signature Music</span>
             </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuDrawer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
-            </button>
+            <div class="topbar__actions">
+                <button class="btn-round topbar__settings" id="btnSettingsTop" type="button" aria-pressed="false" data-i18n-aria="aria.settings" data-icon="settings"></button>
+                <button class="btn-round" id="themeToggle" type="button" data-i18n-aria="aria.theme">
+                    <span class="theme-icon theme-icon--to-dark" data-icon="moon"></span>
+                    <span class="theme-icon theme-icon--to-light" data-icon="sun"></span>
+                </button>
+                <button class="btn-round topbar__menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuPanel" data-i18n-aria="aria.menu" data-icon="menu"></button>
+            </div>
+        </header>
+
+        <!-- ===== NOTFOUND (rute tidak valid) ===== -->
+        <div class="notfound hidden" id="notFound" role="status">
+            <p class="t-title" data-i18n="notFound.title">Lagu tidak ditemukan</p>
+            <p class="t-sub" data-i18n="notFound.body">Tautan ini tidak cocok dengan lagu mana pun.</p>
+            <button class="btn-text" id="notFoundBack" type="button" data-i18n="notFound.back">Kembali ke Jelajahi</button>
         </div>
-    </header>
 
-    <!-- ===== MOBILE DRAWER ===== -->
-    <div class="menu-overlay" id="menuOverlay"></div>
-    <aside class="menu-drawer" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
-        <div class="menu-drawer-head">
-            <div class="menu-drawer-brand">
-                <img src="https://i.postimg.cc/8PJ0bhb1/H-Muhaajir.webp" alt="Haiere" width="28" height="28" />
-                <span>
-                    <span class="mdb-main">Haiere</span>
-                    <span class="mdb-sub">Signature Music</span>
-                </span>
-            </div>
-            <button class="menu-close" id="menuClose" aria-label="Close menu">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-        </div>
-        <nav class="menu-list" aria-label="Main navigation">
-            <button class="menu-item active" data-view="player">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                <span data-i18n="nav.home">Home</span>
-            </button>
-            <button class="menu-item" data-view="playlist">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                <span data-i18n="nav.music">Music</span>
-            </button>
-            <button class="menu-item" data-view="settings">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                <span data-i18n="nav.more">More</span>
-            </button>
-            <a class="menu-item" href="https://buymeacoffee.com/hajirstudio" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-                <span data-i18n="settings.buyMeACoffee">Buy Me a Coffee</span>
-            </a>
-        </nav>
-        <div class="menu-drawer-footer">
-            <div class="mdf-line">V2.11.5 · Resonance Studio</div>
-        </div>
-    </aside>
-
-    <!-- ===== DESKTOP SIDEBAR BRANDING ===== -->
-    <aside id="sidebar" role="navigation" aria-label="Brand">
-        <a href="/" class="sb-logo" aria-label="Haiere Signature Music — Home">
-            <img src="https://i.postimg.cc/8PJ0bhb1/H-Muhaajir.webp" alt="Haiere" width="36" height="36" />
-            <span class="brand">
-                <span class="main">Haiere</span>
-                <span class="sub">Signature Music</span>
-            </span>
-        </a>
-    </aside>
-
-    <!-- ===== MAIN AREA ===== -->
-    <main id="mainArea">
-
-        <!-- LEFT PANEL: PLAYLIST -->
-        <section class="page" id="page-playlist" role="region" aria-label="Song library">
-            <div class="brand-block" aria-label="Haiere Signature Music">
-                <div class="bb-logo">
-                    <img src="https://i.postimg.cc/8PJ0bhb1/H-Muhaajir.webp" alt="Haiere" width="40" height="40" />
-                </div>
-                <div class="bb-text">
-                    <div class="bb-main">Haiere</div>
-                    <div class="bb-sub">Signature Music</div>
-                </div>
-                <div class="bb-tag">V2.11.5</div>
-            </div>
-
-            <div class="panel-header-title" data-i18n="music.title">Songs &amp; Library</div>
-            <div class="music-search">
-                <input type="search" id="musicSearch" data-i18n-placeholder="music.searchPlaceholder" placeholder="Search songs, albums…" aria-label="Search songs" />
-            </div>
-            <div class="pl-filter" role="group" aria-label="Filter playlist">
-                <button class="pl-filter-btn active" data-filter="all" data-i18n="music.all">All</button>
-                <button class="pl-filter-btn" data-filter="fav" data-i18n="music.favorites">Favorites</button>
-            </div>
-            <div class="pl-card">
-                <div class="pl-header">
-                    <span>Playlist · Original</span>
-                    <span id="plCount" class="pl-count-badge">13 Songs</span>
-                </div>
-                <div class="pl-items" id="plItems" role="list"></div>
-            </div>
-
-            <a class="donate-card" href="https://buymeacoffee.com/hajirstudio" target="_blank" rel="noopener noreferrer" aria-label="Support Haiere on Buy Me a Coffee">
-                <div class="dc-ico">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-                </div>
-                <div class="dc-txt">
-                    <span class="dc-title" data-i18n="settings.buyMeACoffee">Buy Me a Coffee</span>
-                    <span class="dc-sub" data-i18n="settings.buyMeACoffeeDesc">Support the artist ☕</span>
-                </div>
-                <span class="dc-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-            </a>
-        </section>
-
-        <!-- CENTER PANEL: PLAYER -->
-        <section class="page active" id="page-player" role="main" aria-label="Music player">
-            <div class="status-row">
-                <div class="status-actions">
-                    <span class="glass-pill ghost" aria-hidden="true">Muhaajir</span>
-                    <button class="glass-pill more-toggle" id="btnMoreToggle" aria-label="Toggle right panel" aria-expanded="true">
-                        More <span id="moreToggleIcon" aria-hidden="true">›</span>
-                    </button>
-                    <img src="https://i.postimg.cc/JztFxsRH/hajir-logo-putih.webp" alt="Hajir Studio" class="brand-sub-logo" />
-                </div>
-            </div>
-
-            <div id="notFound" class="not-found" hidden>
-                <h2 data-i18n="notFound.title">Song not found</h2>
-                <p data-i18n="notFound.body">The song you are looking for does not exist or has been moved.</p>
-                <button class="sleep-btn" id="notFoundBack" data-i18n="notFound.back">Back to Music</button>
-            </div>
-
-            <div class="art-section">
-                <div class="art-outer" id="artOuter">
-                    <div class="art-inner">
-                        <canvas id="artCv" aria-label="Song cover" role="img"></canvas>
+        <!-- ===== STAGE: home (pemutar) / settings ===== -->
+        <main class="stage" id="main">
+            <section class="view view-home" id="view-home" aria-labelledby="npTitle">
+                <div class="player">
+                    <div class="cover">
+                        <img class="cover__img" id="artImg" alt="" width="640" height="640" decoding="async" />
                     </div>
-                    <div class="art-shine" aria-hidden="true"></div>
-                </div>
-            </div>
 
-            <div class="info-section">
-                <div class="info-head">
-                    <div class="info-text">
-                        <h1 class="track-title" id="npTitle">Select a song…</h1>
-                        <div class="track-album" id="npAlbum">Muhaajir · 2025</div>
+                    <div class="track">
+                        <h1 class="t-title track__title t-ellipsis" id="npTitle"></h1>
+                        <p class="track__artist t-sub t-ellipsis" id="npArtist"></p>
+                        <div class="track__tags">
+                            <span class="badge" id="npGenre"></span>
+                            <span class="badge t-mono" id="npTrack"></span>
+                        </div>
                     </div>
-                    <button class="act-btn round" id="btnFav" data-i18n-aria="player.favorite" data-i18n-title="player.favorite" aria-label="Favorite" title="Favorite (F)">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+
+                    <div class="now-lyric" aria-live="off">
+                        <p class="now-lyric__line t-ellipsis">
+                            <span class="now-lyric__text" id="nowText"></span>
+                        </p>
+                    </div>
+
+                    <button class="btn-text" id="btnFullLyrics" type="button">
+                        <span data-icon="lyrics"></span>
+                        <span data-i18n="player.fullLyrics">Lirik lengkap</span>
                     </button>
+
+                    <div class="seek">
+                        <span class="seek__time t-mono" id="tNow">0:00</span>
+                        <input class="range" type="range" id="seek" min="0" max="1000" value="0" step="1" data-i18n-aria="aria.seek" />
+                        <span class="seek__time t-mono" id="tEnd">0:00</span>
+                    </div>
+
+                    <div class="controls">
+                        <button class="btn-round" id="btnShuffle" type="button" aria-pressed="false" data-i18n-aria="aria.shuffle" data-icon="shuffle"></button>
+                        <button class="btn-round" id="btnPrev" type="button" data-i18n-aria="aria.prev" data-icon="prev"></button>
+                        <button class="btn-play" id="btnPlay" type="button" aria-pressed="false" data-i18n-aria="aria.play"><span data-icon="play" id="playIcon"></span></button>
+                        <button class="btn-round" id="btnNext" type="button" data-i18n-aria="aria.next" data-icon="next"></button>
+                        <button class="btn-round" id="btnRepeat" type="button" aria-pressed="false" data-i18n-aria="aria.repeat" data-icon="repeat"></button>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn-round" id="btnFav" type="button" aria-pressed="false" data-i18n-aria="aria.fav" data-icon="heart"></button>
+                        <button class="btn-round" id="btnShare" type="button" data-i18n-aria="aria.share" data-icon="share"></button>
+                        <button class="btn-round" id="btnDl" type="button" data-i18n-aria="aria.download" data-icon="download"></button>
+                        <label class="volume">
+                            <span class="volume__icon" data-icon="volume"></span>
+                            <input class="range" type="range" id="volume" min="0" max="1" step="0.01" value="0.7" data-i18n-aria="aria.volume" />
+                        </label>
+                    </div>
                 </div>
-            </div>
+            </section>
 
-            <div class="prog-section">
-                <div class="prog-track" id="progTrack" role="slider" aria-label="Song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-                    <div class="prog-fill" id="pFill"></div>
-                    <div class="prog-knob" id="pKnob" aria-hidden="true"></div>
-                </div>
-                <div class="prog-times">
-                    <span id="tNow">0:00</span>
-                    <span id="tEnd">0:00</span>
-                </div>
-            </div>
+            <section class="view view-settings" id="view-settings" aria-labelledby="stTitle">
+                <header class="view__head">
+                    <button class="btn-round view__back" id="btnSettingsBack" type="button" data-i18n-aria="aria.back" data-icon="back"></button>
+                    <h2 class="t-title" id="stTitle" data-i18n="settings.title">Pengaturan</h2>
+                </header>
 
-            <div class="ctrl-section">
-                <div class="ctrl-row">
-                    <button class="ctrl-btn" id="btnShuffle" data-i18n-aria="player.shuffle" data-i18n-title="player.shuffle" aria-label="Shuffle" title="Shuffle (S)">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-                    </button>
-                    <button class="ctrl-btn" id="btnPrev" data-i18n-aria="player.previous" aria-label="Previous track" title="Previous">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
-                    </button>
-                    <button class="play-big" id="btnPlay" data-i18n-aria="player.playPause" data-i18n-title="player.playPause" aria-label="Play or pause" title="Play/Pause (Space)">
-                        <svg id="playSvg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    </button>
-                    <button class="ctrl-btn" id="btnNext" data-i18n-aria="player.next" aria-label="Next track" title="Next">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
-                    </button>
-                    <button class="ctrl-btn" id="btnRepeat" data-i18n-aria="player.repeat" data-i18n-title="player.repeat" aria-label="Repeat" title="Repeat (R)">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-                    </button>
-                </div>
-            </div>
-
-            <div class="vol-section">
-                <div class="vol-wrap">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                    <input type="range" class="vol-sl" id="volSl" min="0" max="1" step="0.01" value="0.7" data-i18n-aria="player.volume" aria-label="Volume" />
-                    <span class="vol-pct" id="volPct">70%</span>
-                </div>
-            </div>
-
-            <div class="action-section">
-                <button class="act-btn" id="btnShare" data-i18n-aria="player.share" data-i18n-title="player.share" aria-label="Share song" title="Share">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                </button>
-                <button class="act-btn" id="btnDl" data-i18n-aria="player.download" data-i18n-title="player.download" aria-label="Download song" title="Download (M)">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                </button>
-                <button class="act-btn" id="btnTimer" data-i18n-aria="player.sleepTimer" aria-label="Sleep timer" title="Timer (T)">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </button>
-            </div>
-        </section>
-
-        <!-- RIGHT PANEL: SETTINGS -->
-        <section class="page" id="page-settings" role="region" aria-label="Settings and more">
-            <div class="panel-header-title" data-i18n="settings.title">More Options</div>
-
-            <div class="about glass-card">
-                <div class="about-logo"><img src="https://i.postimg.cc/8PJ0bhb1/H-Muhaajir.webp" alt="Haiere" /></div>
-                <div class="about-name">Haiere Signature Music</div>
-                <div class="about-sub">Resonance Studio · 2025–2026</div>
-                <div class="about-rot" id="rotName">Created by <span>HajirStudio</span></div>
-                <div class="about-tags">
-                    <span class="tag">Muhaajir</span>
-                    <span class="tag accent">No Copyright</span>
-                    <span class="tag">Original</span>
-                    <span class="tag">V2.11.5</span>
-                </div>
-            </div>
-
-            <div class="section-label" data-i18n="settings.language">Language</div>
-            <div class="set-card">
-                <div class="set-row border-none">
-                    <div class="set-label" data-i18n="settings.language">Language</div>
-                    <div class="set-control">
-                        <select id="langSel" aria-label="Select language">
+                <div class="group">
+                    <h3 class="group__label t-mono" data-i18n="settings.appearance">Tampilan</h3>
+                    <div class="row">
+                        <div class="row__text">
+                            <span class="row__title" data-i18n="settings.theme">Tema gelap</span>
+                            <span class="row__sub" data-i18n="settings.themeDesc">Sesuai tema perangkat jika belum dipilih</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="setTheme" /><span></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row__text">
+                            <span class="row__title" data-i18n="settings.backing">Tampilkan baris backing</span>
+                            <span class="row__sub" data-i18n="settings.backingDesc">Baris lirik dalam kurung tampil lebih redup</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="setBacking" checked /><span></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row__text">
+                            <span class="row__title" data-i18n="settings.language">Bahasa</span>
+                        </div>
+                        <select class="select" id="langSel" aria-label="Bahasa">
+                            <option value="id">Indonesia</option>
                             <option value="en">English</option>
-                            <option value="id">Bahasa Indonesia</option>
                         </select>
                     </div>
                 </div>
-            </div>
 
-            <div class="section-label" data-i18n="settings.support">Support</div>
-            <a class="support-card" href="https://buymeacoffee.com/hajirstudio" target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffee — support the artist">
-                <span class="sc-ico">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-                </span>
-                <span class="sc-txt">
-                    <span class="sc-name" data-i18n="settings.buyMeACoffee">Buy Me a Coffee</span>
-                    <span class="sc-desc" data-i18n="settings.buyMeACoffeeDesc">Every cup fuels new tracks ☕</span>
-                </span>
-                <span class="sc-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-            </a>
-
-            <div class="section-label mt-2" data-i18n="settings.playback">Playback</div>
-            <div class="set-card">
-                <div class="set-row">
-                    <div class="set-label"><span data-i18n="settings.volume">Volume</span> <small data-i18n="settings.loudness">Loudness</small></div>
-                    <div class="set-control">
-                        <input type="range" id="volSetSl" min="0" max="1" step="0.01" value="0.7" data-i18n-aria="settings.volume" aria-label="Volume" />
-                        <span class="set-value" id="volSetPct">70%</span>
-                    </div>
-                </div>
-                <div class="set-row">
-                    <div class="set-label"><span data-i18n="settings.sleepTimer">Sleep Timer</span> <small data-i18n="settings.autoPause">Auto pause</small></div>
-                    <div class="set-control">
-                        <div class="sleep-wrap">
-                            <select id="sleepSel" aria-label="Select timer duration">
-                                <option value="" data-i18n="settings.select">Select</option>
-                                <option value="900">15 Min</option>
-                                <option value="1800">30 Min</option>
-                                <option value="3600">60 Min</option>
-                                <option value="5400">90 Min</option>
+                <div class="group">
+                    <h3 class="group__label t-mono" data-i18n="settings.playback">Pemutaran</h3>
+                    <div class="row">
+                        <div class="row__text">
+                            <span class="row__title" data-i18n="settings.sleep">Timer tidur</span>
+                            <span class="row__sub" id="sleepStatus" data-i18n="settings.sleepInactive">Tidak aktif</span>
+                        </div>
+                        <div class="row__actions">
+                            <select class="select" id="sleepSel" aria-label="Timer tidur">
+                                <option value="0" data-i18n="settings.sleepOff">Mati</option>
+                                <option value="15">15</option>
+                                <option value="30">30</option>
+                                <option value="60">60</option>
+                                <option value="90">90</option>
                             </select>
-                            <button class="sleep-btn" id="sleepGo" data-i18n="settings.set">Set</button>
-                            <button class="sleep-btn stop" id="sleepStop" style="display:none;" aria-label="Stop timer">✕</button>
+                            <button class="btn-text" id="sleepSet" type="button" data-i18n="settings.sleepSet">Atur</button>
+                            <button class="btn-text btn-text--danger hidden" id="sleepStop" type="button" data-i18n="settings.sleepStop">Hentikan</button>
                         </div>
                     </div>
                 </div>
-                <div class="set-row border-none pt-1">
-                    <span class="sleep-status" id="sleepStatus" data-i18n="settings.inactive">Inactive</span>
-                </div>
-            </div>
 
-            <div class="section-label mt-2" data-i18n="settings.collection">Collection</div>
-            <div class="set-card">
-                <div class="set-row border-none">
-                    <div class="set-label"><span data-i18n="settings.totalFavorites">Total Favorites</span> <small data-i18n="settings.songsYouLove">Songs you love</small></div>
-                    <span class="set-fav" id="favCount">0</span>
+                <div class="group group--desktop">
+                    <h3 class="group__label t-mono" data-i18n="settings.shortcuts">Pintasan keyboard</h3>
+                    <dl class="shortcuts">
+                        <div><dt><kbd>Space</kbd> / <kbd>K</kbd></dt><dd data-i18n="settings.scPlay">Putar atau jeda</dd></div>
+                        <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd data-i18n="settings.scSeek">Maju atau mundur 5 detik</dd></div>
+                        <div><dt><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></dt><dd data-i18n="settings.scTrack">Lagu sebelumnya atau berikutnya</dd></div>
+                        <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd data-i18n="settings.scVolume">Volume naik atau turun</dd></div>
+                        <div><dt><kbd>F</kbd></dt><dd data-i18n="settings.scFav">Favorit</dd></div>
+                        <div><dt><kbd>S</kbd></dt><dd data-i18n="settings.scShuffle">Acak</dd></div>
+                        <div><dt><kbd>R</kbd></dt><dd data-i18n="settings.scRepeat">Ulangi</dd></div>
+                        <div><dt><kbd>Esc</kbd></dt><dd data-i18n="settings.scEsc">Tutup menu atau dialog</dd></div>
+                    </dl>
                 </div>
-            </div>
 
-            <div class="section-label mt-2" data-i18n="settings.quickActions">Quick Actions</div>
-            <div class="set-card">
-                <div class="set-row pointer-item" id="setShare" role="button" tabindex="0">
-                    <div class="set-label"><span data-i18n="settings.shareSong">Share Song</span> <small data-i18n="settings.shareViaWhatsApp">Via WhatsApp</small></div>
-                    <span class="arrow-ico" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                    </span>
+                <div class="group">
+                    <h3 class="group__label t-mono" data-i18n="settings.support">Dukung artis</h3>
+                    <a class="support-card" href="https://hajir.is-a.dev/support" target="_blank" rel="noopener noreferrer">
+                        <span class="support-card__icon" data-icon="heart"></span>
+                        <span class="support-card__text">
+                            <span class="row__title" data-i18n="settings.donate">Dukung</span>
+                            <span class="row__sub" data-i18n="settings.supportDesc">Setiap dukungan membantu lagu baru</span>
+                        </span>
+                        <span class="support-card__ext" data-icon="external"></span>
+                    </a>
                 </div>
-                <div class="set-row pointer-item border-none" id="setDl" role="button" tabindex="0">
-                    <div class="set-label"><span data-i18n="settings.downloadSong">Download Song</span> <small data-i18n="settings.downloadDirect">Muhaajir · Direct</small></div>
-                    <span class="arrow-ico" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                    </span>
-                </div>
-            </div>
 
-            <div class="section-label mt-2" data-i18n="settings.keyboardShortcuts">Keyboard Shortcuts</div>
-            <div class="set-card">
-                <div class="set-row border-none">
-                    <div class="shortcuts">
-                        <kbd>Space</kbd> <kbd>K</kbd> Play–Pause &nbsp;·&nbsp;
-                        <kbd>←</kbd> <kbd>→</kbd> 5s &nbsp;·&nbsp;
-                        <kbd>Shift+←</kbd> <kbd>Shift+→</kbd> Prev–Next &nbsp;·&nbsp;
-                        <kbd>↑</kbd> <kbd>↓</kbd> Volume &nbsp;·&nbsp;
-                        <kbd>F</kbd> Favorite &nbsp;·&nbsp; <kbd>S</kbd> Shuffle &nbsp;·&nbsp; <kbd>R</kbd> Repeat
-                    </div>
-                </div>
-            </div>
+                <footer class="group about">
+                    <h3 class="group__label t-mono" data-i18n="settings.about">Tentang</h3>
+                    <p class="row__title">Signature Music</p>
+                    <p class="t-sub">
+                        <span data-i18n="settings.version">Versi</span> <span class="t-mono">v2.11.7</span>
+                    </p>
+                    <p class="t-sub about__copy" data-i18n="settings.copyright">©2026 Muhaajir Made With Love</p>
+                    <nav class="about__links" aria-label="Tautan resmi">
+                        <a href="https://hajir.is-a.dev/raia-footer/privacy" target="_blank" rel="noopener noreferrer"><span data-i18n="settings.privacy">Privasi</span><span class="sr-only" data-i18n="settings.newTab">(dibuka di tab baru)</span></a>
+                        <a href="https://hajir.is-a.dev/raia-footer/terms" target="_blank" rel="noopener noreferrer"><span data-i18n="settings.terms">Ketentuan</span><span class="sr-only" data-i18n="settings.newTab">(dibuka di tab baru)</span></a>
+                        <a href="https://hajir.is-a.dev/connect" target="_blank" rel="noopener noreferrer"><span data-i18n="settings.connect">Connect</span><span class="sr-only" data-i18n="settings.newTab">(dibuka di tab baru)</span></a>
+                        <a href="https://hajir.is-a.dev/support" target="_blank" rel="noopener noreferrer"><span data-i18n="settings.donateLink">Donasi</span><span class="sr-only" data-i18n="settings.newTab">(dibuka di tab baru)</span></a>
+                    </nav>
+                </footer>
+            </section>
+        </main>
 
-            <div class="app-footer">
-                <div class="af-line">© 2025–2026 Resonance Studio · HajirStudio</div>
-                <div class="af-line dim">Haiere Signature Music · V2.11.5</div>
+        <!-- ===== LYRICS: kolom kiri (desktop) · halaman penuh (mobile) ===== -->
+        <section class="view view-lyrics" id="view-lyrics" aria-labelledby="lyTitle">
+            <header class="view__head">
+                <button class="btn-round view__back" id="btnBack" type="button" data-i18n-aria="aria.back" data-icon="back"></button>
+                <div class="view__headtext">
+                    <h2 class="t-title view__title" id="lyTitle" data-i18n="player.lyricsTitle">Lirik</h2>
+                    <p class="t-sub t-ellipsis" id="lySub"></p>
+                </div>
+            </header>
+            <div class="lyrics-body" id="lyricsBody">
+                <div class="lyrics-list" id="lyricsList" role="list" data-i18n-aria="aria.lyricsList"></div>
+                <div class="lyrics-empty hidden" id="lyricsEmpty">
+                    <img class="lyrics-empty__art" id="lyEmptyArt" alt="" decoding="async" />
+                    <div class="waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                    <p class="lyrics-empty__title" data-i18n="player.lyricsEmptyTitle">Lirik belum tersedia</p>
+                    <p class="lyrics-empty__sub" data-i18n="player.lyricsEmptySub">Lagu ini belum punya lirik sinkron.</p>
+                </div>
             </div>
         </section>
 
-    </main>
+        <!-- ===== EXPLORE: kolom kanan (desktop) · halaman (mobile) ===== -->
+        <section class="view view-explore" id="view-explore" aria-labelledby="exTitle">
+            <header class="view__head">
+                <div class="view__headtext">
+                    <h2 class="t-title view__title" id="exTitle" data-i18n="explore.title">Jelajahi</h2>
+                    <p class="t-sub" id="exCount"></p>
+                </div>
+            </header>
+            <label class="search">
+                <span class="search__icon" data-icon="search"></span>
+                <input type="search" id="search" autocomplete="off" />
+            </label>
+            <div class="chips-row" role="toolbar" aria-label="Filter">
+                <div class="filters" role="group" aria-label="Filter lagu">
+                    <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="explore.all">Semua</button>
+                    <button class="chip" type="button" data-filter="fav" aria-pressed="false" data-i18n="explore.favorites">Favorit</button>
+                </div>
+                <span class="chips-row__sep" aria-hidden="true"></span>
+                <div class="genres" id="genreChips" role="group" aria-label="Genre"></div>
+            </div>
+            <div class="song-list" id="songList" role="list" data-i18n-aria="aria.songList"></div>
+            <p class="empty hidden" id="exEmpty" data-i18n="explore.empty">Tidak ada lagu yang cocok</p>
+        </section>
 
-    <!-- ===== DESKTOP PLAYER BAR ===== -->
-    <div id="dPlayerBar" role="toolbar" aria-label="Player controls">
-        <div class="dp-track">
-            <div class="dp-art" id="dpArt" role="button" tabindex="0" aria-label="Open player"><canvas id="dpArtCv" aria-hidden="true"></canvas></div>
-            <div class="dp-info">
-                <div class="dp-title" id="dpTitle">Select a song…</div>
-                <div class="dp-sub" id="dpSub">Muhaajir</div>
+        <!-- ===== MINIPLAYER: hanya di Lirik dan Jelajahi (mobile) ===== -->
+        <aside class="miniplayer glass" id="miniplayer" data-i18n-aria="aria.miniPlayer">
+            <img class="mini__cover" id="miniCover" alt="" width="40" height="40" decoding="async" />
+            <div class="mini__text">
+                <p class="mini__title t-ellipsis" id="miniTitle"></p>
+                <p class="mini__sub t-mono t-ellipsis" id="miniSub"></p>
             </div>
-            <button class="dp-fav" id="dpFav" aria-label="Favorite">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </button>
-        </div>
-        <div class="dp-center">
-            <div class="dp-ctrl">
-                <button class="cb" id="dpShuffle" aria-label="Shuffle">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-                </button>
-                <button class="cb" id="dpPrev" aria-label="Previous">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
-                </button>
-                <button class="dp-play" id="dpPlay" aria-label="Play or pause">
-                    <svg id="dpPlaySvg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                </button>
-                <button class="cb" id="dpNext" aria-label="Next">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
-                </button>
-                <button class="cb" id="dpRepeat" aria-label="Repeat">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-                </button>
-            </div>
-            <div class="dp-prog-row">
-                <span class="dp-time" id="dpTNow">0:00</span>
-                <div class="dp-prog-track" id="dpProgTrack" role="slider" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="dpFill"></div></div>
-                <span class="dp-time" id="dpTEnd">0:00</span>
-            </div>
-        </div>
-        <div class="dp-right">
-            <a class="act-btn dp-donate" href="https://buymeacoffee.com/hajirstudio" target="_blank" rel="noopener noreferrer" aria-label="Support on Buy Me a Coffee" title="Buy Me a Coffee">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-            </a>
-            <button class="act-btn" id="dpTimer" aria-label="Sleep timer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-            <button class="act-btn" id="dpDl" aria-label="Download">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </button>
-            <div class="dp-vol">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>
-                <input type="range" id="dpVolSl" min="0" max="1" step="0.01" value="0.7" aria-label="Volume" />
-            </div>
-        </div>
-    </div>
+            <button class="btn-round" id="miniPlay" type="button" aria-pressed="false" data-i18n-aria="aria.play"><span data-icon="play" id="miniPlayIcon"></span></button>
+            <button class="btn-round" id="miniNext" type="button" data-i18n-aria="aria.next" data-icon="next"></button>
+        </aside>
 
-    <!-- ===== MOBILE DOCK ===== -->
-    <div class="mobile-dock" id="mobileDock">
-        <div class="bp-mini" id="bpMini" role="button" tabindex="0" aria-label="Open player">
-            <div class="art"><canvas id="bpCv" aria-hidden="true"></canvas></div>
-            <div class="info">
-                <div class="title" id="bpTitle">Select a song…</div>
-                <div class="sub" id="bpSub">Muhaajir</div>
-            </div>
-            <button class="bp-fav" id="bpFav" aria-label="Favorite">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <!-- ===== NAV PILL ===== -->
+        <nav class="navpill glass" aria-label="Navigasi utama" data-i18n-aria="aria.nav">
+            <button class="navpill__item" type="button" data-nav="home">
+                <span class="navpill__icon"><span class="navpill__pill" aria-hidden="true"></span><span class="navpill__glyph" data-icon="home"></span></span><span class="navpill__label" data-i18n="nav.home">Beranda</span>
             </button>
-            <button class="bp-play" id="bpPlay" aria-label="Play or pause">
-                <svg id="bpPlaySvg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <button class="navpill__item" type="button" data-nav="explore">
+                <span class="navpill__icon"><span class="navpill__pill" aria-hidden="true"></span><span class="navpill__glyph" data-icon="explore"></span></span><span class="navpill__label" data-i18n="nav.explore">Jelajahi</span>
             </button>
-        </div>
-        <nav class="bottom-nav" id="bottomNav" role="navigation" aria-label="Bottom navigation">
-            <button class="nav-btn on" data-view="player" aria-current="page">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                <span data-i18n="nav.home">Home</span>
-            </button>
-            <button class="nav-btn" data-view="playlist">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                <span data-i18n="nav.music">Music</span>
-            </button>
-            <button class="nav-btn" data-view="settings">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                <span data-i18n="nav.more">More</span>
+            <button class="navpill__item" type="button" data-nav="settings">
+                <span class="navpill__icon"><span class="navpill__pill" aria-hidden="true"></span><span class="navpill__glyph" data-icon="settings"></span></span><span class="navpill__label" data-i18n="nav.settings">Pengaturan</span>
             </button>
         </nav>
-    </div>
 
-    <!-- ===== DOWNLOAD MODAL ===== -->
-    <div class="modal-overlay" id="modalBg" role="dialog" aria-modal="true" aria-label="Download song">
-        <div class="modal-box">
-            <div class="modal-title" data-i18n="modal.downloadTitle">⬇️ Download Song</div>
-            <div class="modal-sub" id="modalSub" data-i18n="modal.selectServer">Select download server</div>
-            <div class="modal-opt" id="optCatbox" role="button" tabindex="0">
-                <span class="ico">☁️</span>
-                <span class="txt">
-                    <span class="name" data-i18n="modal.haiereStorage">Haiere Storage</span>
-                    <span class="desc" data-i18n="modal.directStable">Direct download · Stable</span>
-                </span>
-                <span class="arr" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
+        <!-- ===== MENU (mobile drawer, hamburger) ===== -->
+        <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+        <aside class="drawer" id="menuPanel" role="dialog" aria-modal="true" aria-label="Menu" inert>
+            <div class="drawer__head">
+                <span class="t-title drawer__title" data-i18n="aria.menuPanel">Menu</span>
+                <button class="btn-round" id="menuClose" type="button" data-i18n-aria="aria.close" data-icon="close"></button>
             </div>
-        </div>
+            <button class="drawer__item" type="button" id="menuShare"><span data-icon="share"></span><span data-i18n="menu.share">Bagikan lagu</span></button>
+            <button class="drawer__item" type="button" id="menuDownload"><span data-icon="download"></span><span data-i18n="menu.download">Unduh lagu</span></button>
+            <a class="drawer__item" href="https://hajir.is-a.dev/support" target="_blank" rel="noopener noreferrer"><span data-icon="heart"></span><span data-i18n="menu.donate">Dukung artis</span></a>
+            <button class="drawer__item" type="button" id="menuSettings"><span data-icon="settings"></span><span data-i18n="menu.settings">Pengaturan</span></button>
+        </aside>
+
+        <!-- ===== DOWNLOAD DIALOG (native) ===== -->
+        <dialog class="modal" id="modalBg" aria-labelledby="modalTitle" aria-describedby="modalSub">
+            <div class="modal__box">
+                <h2 class="modal__title t-title" id="modalTitle" data-i18n="modal.downloadTitle">Unduh lagu</h2>
+                <p class="modal__sub t-sub" id="modalSub" data-i18n="modal.selectServer">Pilih server unduhan</p>
+                <button class="modal__opt" id="optDownload" type="button">
+                    <span class="modal__opt-icon" data-icon="download"></span>
+                    <span class="modal__opt-text">
+                        <span class="row__title" data-i18n="modal.storage">Server Haiere</span>
+                        <span class="row__sub" data-i18n="modal.direct">Unduhan langsung · Stabil</span>
+                    </span>
+                    <span class="modal__opt-ext" data-icon="external"></span>
+                </button>
+            </div>
+        </dialog>
     </div>
 
-    <audio id="aud" preload="metadata" aria-label="Audio player"></audio>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <audio id="aud" preload="metadata"></audio>
     <script type="module" src="/script.js"></script>
 </body>
-    </html>
+</html>
