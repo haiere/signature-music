@@ -1,4 +1,4 @@
-const CACHE = 'sig-v2.11.7';
+const CACHE = 'sig-v2.11.8';
 const CORE = ['/', '/index.html', '/style.css', '/script.js', '/icons.js', '/data-song.js', '/lyrics-data.js', '/lyrics.js', '/utils.js', '/router.js', '/i18n.js'];
 
 self.addEventListener('install', e => {

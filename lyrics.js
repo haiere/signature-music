@@ -67,4 +67,3 @@ export function findActiveIndex(lines, t) {
     }
     return found;
 }
- 

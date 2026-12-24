@@ -1,4 +1,4 @@
-// ==================== i18n v2.11.7 ====================
+// ==================== i18n v2.11.8 ====================
 // Bahasa UI default: Indonesia. Placeholder {nama} tidak diterjemahkan.
 
 const STRINGS = {

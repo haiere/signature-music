@@ -3,6 +3,26 @@
 All notable changes to Signature Music are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.11.8] - 2026-12-25
+
+### Added
+
+- Album HQ: Front Deks, Static Noise, Home in Your Heart, and Number One, with synced lyrics.
+
+### Changed
+
+- Album artwork on the player is larger. On phones and touch screens it fits the screen height, so the whole player fits without scrolling.
+- The background is a blurred, full-screen version of the current cover, with a smoother gradient overlay.
+- Background artwork crossfades when the track changes.
+- The top bar is a floating pill on mobile and touch screens.
+- On desktop, the menu button and the back button in the lyrics view are removed.
+- Lyrics: the top and bottom edges fade out, the active line is slightly larger, and the scrollbar is hidden.
+- Service worker cache name bumped to `sig-v2.11.8`.
+
+### Fixed
+
+- A track now always starts at 0:00 when it is changed. A duration check from the previous track could restore its old position onto the new one.
+
 ## [2.11.7] - Unreleased
 
 ### Added

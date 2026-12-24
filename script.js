@@ -130,6 +130,20 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
     }
 
     // ==================== COVER ====================
+    // Latar sampul: dua lapisan, yang baru memudar masuk sementara yang lama memudar keluar
+    let bgFront = null;
+    let bgBack = null;
+    function setBg(url) {
+        const src = url || FALLBACK_COVER;
+        if (!bgFront) { bgFront = $("bgArt"); bgBack = $("bgArt2"); }
+        if (bgFront.dataset.src === src) return;
+        bgBack.dataset.src = src;
+        bgBack.src = src;
+        bgBack.classList.add("is-on");
+        bgFront.classList.remove("is-on");
+        [bgFront, bgBack] = [bgBack, bgFront];
+    }
+
     function setCover(img, url) {
         img.onerror = () => {
             img.onerror = null;
@@ -232,6 +246,7 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
         $("npGenre").textContent = (song.genres || []).slice(0, 2).join(" / ");
         $("npTrack").textContent = `TRK ${String(song.track).padStart(2, "0")}`;
         setCover($("artImg"), song.coverUrl);
+        setBg(song.coverUrl);
         $("artImg").alt = `${song.title} · ${song.album}`;
 
         $("miniTitle").textContent = song.title;
@@ -244,7 +259,10 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
 
         if (aud.src !== song.audioUrl) {
             durationProbe = null;
+            startAtZero = true;
             $("seek").disabled = false;
+            $("seek").value = "0";
+            $("tNow").textContent = "0:00";
             aud.src = song.audioUrl;
             aud.load();
         }
@@ -356,6 +374,7 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
     // menghitungnya setelah posisi dilompat ke akhir. Probe ini dilakukan sekali per lagu,
     // lalu posisi dikembalikan. Selama probe, event "ended" diabaikan.
     let durationProbe = null;
+    let startAtZero = false;
 
     function knownDuration() {
         return Number.isFinite(aud.duration) && aud.duration > 0 ? aud.duration : null;
@@ -365,13 +384,17 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
         if (knownDuration() || durationProbe) return;
         const saved = aud.currentTime || 0;
         const wasPlaying = !aud.paused;
+        const probeSrc = aud.src;
         durationProbe = { active: true };
         const finish = () => {
             clearTimeout(durationProbe && durationProbe.guard);
             aud.removeEventListener("durationchange", onChange);
             durationProbe = null;
-            aud.currentTime = saved;
-            if (wasPlaying) aud.play().catch(() => {});
+            // Hanya kembalikan posisi bila lagu yang sama; lagu sudah diganti = jangan sentuh
+            if (aud.src === probeSrc) {
+                aud.currentTime = saved;
+                if (wasPlaying) aud.play().catch(() => {});
+            }
             if (!knownDuration()) $("seek").disabled = true;
         };
         const onChange = () => {
@@ -773,6 +796,7 @@ import { initLang, getLang, setLang, t, tf, applyTranslations } from "./i18n.js"
         // Audio
         aud.addEventListener("timeupdate", updateTime);
         aud.addEventListener("loadedmetadata", () => {
+            if (startAtZero) { aud.currentTime = 0; startAtZero = false; }
             cacheDuration();
             probeDuration();
         });

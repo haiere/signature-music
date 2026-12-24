@@ -19,7 +19,7 @@
 
 <br />
 
-<img src="https://img.shields.io/badge/Version-2.11.7-blue?style=flat-square" alt="Version 2.11.7" />
+<img src="https://img.shields.io/badge/Version-2.11.8-blue?style=flat-square" alt="Version 2.11.8" />
 <img src="https://img.shields.io/badge/Status-Live-purple?style=flat-square" alt="Website live" />
 <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
 <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square" alt="PRs Welcome" />
@@ -51,7 +51,7 @@
 **Getting Started**
 
 - [Overview](#overview)
-- [What's New in v2.11.7](#whats-new-in-v2117)
+- [What's New in v2.11.8](#whats-new-in-v2118)
 - [Features](#features)
 - [Built With](#built-with)
 - [Requirements](#requirements)
@@ -134,6 +134,16 @@ The player offers catalogue browsing with search and genre filters, favourites, 
 
 ---
 
+## What's New in v2.11.8
+
+Released 25 December 2026.
+
+- New album **HQ** with four English tracks: Front Deks, Static Noise, Home in Your Heart, and Number One.
+- Synced lyrics for all four tracks.
+- The catalogue now has 17 tracks.
+
+---
+
 ## What's New in v2.11.7
 
 <table>
@@ -170,7 +180,7 @@ The player offers catalogue browsing with search and genre filters, favourites, 
 
 ### Catalogue
 
-- 13 tracks from Muhaajir's releases, grouped by album.
+- 17 tracks from Muhaajir's releases, grouped by album.
 - Filter by all songs or favourites, and by genre.
 - Search across titles, albums, artists, and genres.
 - Card grid with artwork, title, and album. The current track is highlighted.
@@ -922,7 +932,7 @@ Signature Music is released under the MIT License. See the LICENSE file for the 
 |---|---|
 | Artist | Muhaajir |
 | Writer | Hajir Muhaajir |
-| Design and Development | Hajir Muhaajir · Resonance Studio |
+| Design and Development | Regina · Resonance Studio |
 | Developed by | Haiere and HajirStudio |
 | Typography | Google Fonts (Sora, Inter, JetBrains Mono) |
 | Audio Hosting | External media hosting providers |
@@ -981,6 +991,6 @@ Made for independent music, focused listening, and expressive sound.
 <br />
 <br />
 
-<sub>Last updated: December 2026 · Signature Music v2.11.7</sub>
+<sub>Last updated: December 2026 · Signature Music v2.11.8</sub>
 
 </div>

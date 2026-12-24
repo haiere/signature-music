@@ -214,5 +214,69 @@ export const SONGS = [
         "audioUrl": "https://files.catbox.moe/704z9d.opus",
         "coverUrl": "https://i.postimg.cc/Ghj99yqK/sayaakanlawan(Copy).png",
         "fallbackCoverUrl": FALLBACK_COVER
+    },
+    {
+        "id": "front-deks",
+        "shareCode": "000090342996",
+        "title": "Front Deks",
+        "artist": "Muhaajir",
+        "by": "Hajir Muhaajir",
+        "lang": "EN",
+        "album": "HQ",
+        "track": 1,
+        "genres": [
+            "R&B"
+        ],
+        "audioUrl": "https://files.catbox.moe/6q10r7.opus",
+        "coverUrl": "https://i.postimg.cc/sDdXDrvM/HQ.jpg",
+        "fallbackCoverUrl": FALLBACK_COVER
+    },
+    {
+        "id": "static-noise",
+        "shareCode": "020001168882",
+        "title": "Static Noise",
+        "artist": "Muhaajir",
+        "by": "Hajir Muhaajir",
+        "lang": "EN",
+        "album": "HQ",
+        "track": 2,
+        "genres": [
+            "R&B"
+        ],
+        "audioUrl": "https://files.catbox.moe/8wx7a5.opus",
+        "coverUrl": "https://i.postimg.cc/sDdXDrvM/HQ.jpg",
+        "fallbackCoverUrl": FALLBACK_COVER
+    },
+    {
+        "id": "home-in-your-heart",
+        "shareCode": "483935959018",
+        "title": "Home in Your Heart",
+        "artist": "Muhaajir",
+        "by": "Hajir Muhaajir",
+        "lang": "EN",
+        "album": "HQ",
+        "track": 3,
+        "genres": [
+            "Pop"
+        ],
+        "audioUrl": "https://files.catbox.moe/1848lb.opus",
+        "coverUrl": "https://i.postimg.cc/sDdXDrvM/HQ.jpg",
+        "fallbackCoverUrl": FALLBACK_COVER
+    },
+    {
+        "id": "number-one",
+        "shareCode": "928595699382",
+        "title": "Number One",
+        "artist": "Muhaajir",
+        "by": "Hajir Muhaajir",
+        "lang": "EN",
+        "album": "HQ",
+        "track": 4,
+        "genres": [
+            "Pop"
+        ],
+        "audioUrl": "https://files.catbox.moe/pv8rtx.opus",
+        "coverUrl": "https://i.postimg.cc/sDdXDrvM/HQ.jpg",
+        "fallbackCoverUrl": FALLBACK_COVER
     }
 ];

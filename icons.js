@@ -1,4 +1,4 @@
-// Satu set ikon: viewBox 24, stroke 2, sudut bulat. Semua markup statis.
+// Satu set ikon: viewBox 24, stroke 2, sudut bulat. Semua markup statis, tidak ada data pengguna.
 const P = {
     play: '<polygon points="6 4 18 12 6 20 6 4"/>', // bounding box berpusat di 12, 12
     pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
@@ -43,4 +43,3 @@ export function iconMarkup(name, cls = "") {
     const body = P[name] || "";
     return `<svg class="icon${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${body}</svg>`;
 }
- 
