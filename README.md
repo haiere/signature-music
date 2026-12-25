@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://i.postimg.cc/VLrVFjF1/haieresignaturebiru.webp" alt="Haiere Signature Music Logo" width="140" />
+<img src="https://i.postimg.cc/VLrVFjF1/haieresignaturebiru.webp" alt="Haiere Signature Music Logo" width="250" />
 
 # Signature Music
 
@@ -932,8 +932,8 @@ Signature Music is released under the MIT License. See the LICENSE file for the 
 |---|---|
 | Artist | Muhaajir |
 | Writer | Hajir Muhaajir |
-| Design and Development | Regina · Resonance Studio |
-| Developed by | Haiere and HajirStudio |
+| Design and Development | Hajir · Resonance Studio |
+| Developed by | Haiere |
 | Typography | Google Fonts (Sora, Inter, JetBrains Mono) |
 | Audio Hosting | External media hosting providers |
 | Artwork Hosting | External image hosting providers |
@@ -994,3 +994,4 @@ Made for independent music, focused listening, and expressive sound.
 <sub>Last updated: December 2026 · Signature Music v2.11.8</sub>
 
 </div>
+ 
